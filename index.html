@@ -25,7 +25,7 @@
       <a href="#archivo">Archivo</a>
       <a href="#encuentro" class="nav-cta">Próximo encuentro</a>
       <a href="perfil.html">Mi perfil</a>
-      <a href="admin.html" title="Panel de administración" style="opacity:0.55;">⚙</a>
+      <a href="admin.html" id="nav-admin" title="Panel de administración" style="opacity:0.55; display:none;">⚙</a>
     </nav>
   </div>
 </header>
@@ -73,9 +73,14 @@
       <div class="book-spread" id="spread-sin-libro" aria-label="Sin libro activo" style="display:flex; align-items:center; justify-content:center; text-align:center; padding: 40px;">
         <div>
           <p style="font-family:var(--hand); font-size:1.4rem; color:var(--pencil); margin-bottom:10px;">todavía no hay nada aquí</p>
-          <h3 style="margin-bottom:14px;">Aún no se ha marcado ningún libro como "actual"</h3>
-          <p class="hero-sub" style="margin:0 auto 20px;">Ve al panel de administración → pestaña "Libros" → agrega uno y márcalo como actual.</p>
-          <a href="admin.html" class="btn btn-primary">Ir al panel de administración</a>
+          <h3 style="margin-bottom:14px;">Pronto anunciaremos el libro del mes</h3>
+          <p class="hero-sub" style="margin:0 auto 20px;">Estamos eligiendo la próxima lectura. Crea tu cuenta y te enteras apenas abramos el primer capítulo.</p>
+          <a href="auth.html" class="btn btn-primary">Crear mi cuenta de lector</a>
+          <!-- Solo visible para administradores -->
+          <div id="sin-libro-admin" style="display:none; margin-top:22px;">
+            <p class="hint" style="margin:0 auto 12px; color:var(--ink-soft);">Solo tú lo ves: ve al panel de administración → pestaña "Libros" → agrega uno y márcalo como actual.</p>
+            <a href="admin.html" class="btn btn-ghost">Ir al panel de administración</a>
+          </div>
         </div>
       </div>
 
@@ -146,7 +151,7 @@
         <p class="hero-sub">Un libro, cuatro semanas, un encuentro en vivo. Así, siempre.</p>
       </div>
       <ul class="cal-list" id="lista-cal">
-        <li class="hint" style="padding:16px 0; color:var(--ink-soft);">Sin eventos todavía — agrégalos desde el panel de administración.</li>
+        <li class="hint" style="padding:16px 0; color:var(--ink-soft);">Sin eventos todavía.</li>
       </ul>
     </div>
   </section>
@@ -312,6 +317,16 @@
   });
 
   // ----- Comunidad: miembros + próximo curador (solo si iniciaste sesión) -----
+  // ----- Elementos solo para administradores -----
+  observarSesion(async (user) => {
+    let esAdmin = false;
+    if (user) {
+      try { esAdmin = (await obtenerPerfil(user.uid))?.rol === "admin"; } catch (e) { esAdmin = false; }
+    }
+    document.getElementById("nav-admin").style.display = esAdmin ? "" : "none";
+    document.getElementById("sin-libro-admin").style.display = esAdmin ? "block" : "none";
+  });
+
   observarSesion((user) => {
     const zona = document.getElementById("zona-comunidad-miembros");
     const prompt = document.getElementById("comunidad-login-prompt");
