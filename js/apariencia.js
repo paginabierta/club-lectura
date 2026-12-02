@@ -7,6 +7,7 @@ const REF = doc(db, "config", "apariencia");
 // Paletas curadas (papel, tinta, acento, verde) — todas probadas para
 // que el contraste y la legibilidad se mantengan.
 export const PALETAS = {
+  vivo: { nombre: "Vivo y cercano (nuevo)", paper: "#FFFDF8", ink: "#1B1B22", pencil: "#E2553A", moss: "#2F6F62" },
   margen: { nombre: "Margen (original)", paper: "#F1ECE0", ink: "#21242B", pencil: "#AE3F28", moss: "#3F5945" },
   tinta_azul: { nombre: "Tinta azul", paper: "#EFF1EC", ink: "#1F2A33", pencil: "#2C5C8A", moss: "#4A6A52" },
   noche: { nombre: "Biblioteca de noche", paper: "#E9E4D8", ink: "#1B1B1B", pencil: "#8C3B2E", moss: "#5C6E4A" },
@@ -15,6 +16,7 @@ export const PALETAS = {
 
 // Combinaciones de fuentes curadas (Google Fonts, ya cargadas en cada página).
 export const FUENTES = {
+  vivo: { nombre: "Bricolage Grotesque + Figtree (nuevo)", display: "'Bricolage Grotesque', sans-serif", body: "'Figtree', sans-serif" },
   fraunces: { nombre: "Fraunces + Work Sans (original)", display: "'Fraunces', serif", body: "'Work Sans', sans-serif" },
   playfair: { nombre: "Playfair Display + Source Sans", display: "'Playfair Display', serif", body: "'Source Sans 3', sans-serif" },
   merriweather: { nombre: "Merriweather + Nunito Sans", display: "'Merriweather', serif", body: "'Nunito Sans', sans-serif" },
